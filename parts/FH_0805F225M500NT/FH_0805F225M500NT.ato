@@ -18,5 +18,5 @@ component FH_0805F225M500NT_package:
     trait has_datasheet<datasheet="https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_FH--Guangdong-Fenghua-Advanced-Tech-0805F225M500NT_C49217.pdf">
 
     # pins
-    pin 1
-    pin 2
+    signal p1 ~ pin 1
+    signal p2 ~ pin 2

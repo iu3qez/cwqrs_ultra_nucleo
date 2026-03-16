@@ -16,5 +16,5 @@ component Slkor_1N5817W_package:
     trait has_datasheet<datasheet="https://wmsc.lcsc.com/wmsc/upload/file/pdf/v2/lcsc/2210091830_Slkor-SLKORMICRO-Elec--1N5817W_C5185908.pdf">
 
     # pins
-    pin 2
-    pin 1
+    signal anode ~ pin 2
+    signal cathode ~ pin 1

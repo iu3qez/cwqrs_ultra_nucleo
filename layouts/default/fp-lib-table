@@ -70,4 +70,11 @@
 		(options "")
 		(descr "atopile: part lib: UNI_ROYAL_0603WAF5101T5E")
 	)
+	(lib
+		(name "XKB_Connectivity_TS_1187A_B_A_B")
+		(type "KiCad")
+		(uri "${KIPRJMOD}/../../parts/XKB_Connectivity_TS_1187A_B_A_B")
+		(options "")
+		(descr "atopile: part lib: XKB_Connectivity_TS_1187A_B_A_B")
+	)
 )

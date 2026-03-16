@@ -10,6 +10,7 @@ from "parts/FH_0805F225M500NT/FH_0805F225M500NT.ato" import FH_0805F225M500NT_pa
 from "parts/YAGEO_CC0603KRX7R9BB104/YAGEO_CC0603KRX7R9BB104.ato" import YAGEO_CC0603KRX7R9BB104_package
 from "parts/UNI_ROYAL_0603WAF1002T5E/UNI_ROYAL_0603WAF1002T5E.ato" import UNI_ROYAL_0603WAF1002T5E_package
 from "parts/UNI_ROYAL_0603WAF5101T5E/UNI_ROYAL_0603WAF5101T5E.ato" import UNI_ROYAL_0603WAF5101T5E_package
+from "parts/XKB_Connectivity_TS_1187A_B_A_B/XKB_Connectivity_TS_1187A_B_A_B.ato" import XKB_Connectivity_TS_1187A_B_A_B_package
 import ElectricPower
 
 module App:
@@ -30,12 +31,12 @@ module App:
     power_3v3 = new ElectricPower
 
     # Diode1: USB VBUS -> VCC
-    diode1.pin 2 ~ usb_c.VBUS
-    diode1.pin 1 ~ vcc.hv
+    diode1.anode ~ usb_c.VBUS
+    diode1.cathode ~ vcc.hv
 
     # Diode2: Nucleo +5V -> VCC
-    diode2.pin 2 ~ nucleo.power_5v.hv
-    diode2.pin 1 ~ vcc.hv
+    diode2.anode ~ nucleo.power_5v.hv
+    diode2.cathode ~ vcc.hv
 
     # Common ground
     usb_c.GND ~ vcc.lv
@@ -48,12 +49,12 @@ module App:
     power_3v3.lv ~ vcc.lv
 
     # LDO input cap 2.2uF
-    cap_ldo_in.pin 1 ~ vcc.hv
-    cap_ldo_in.pin 2 ~ vcc.lv
+    cap_ldo_in.p1 ~ vcc.hv
+    cap_ldo_in.p2 ~ vcc.lv
 
     # LDO output cap 2.2uF
-    cap_ldo_out.pin 1 ~ power_3v3.hv
-    cap_ldo_out.pin 2 ~ vcc.lv
+    cap_ldo_out.p1 ~ power_3v3.hv
+    cap_ldo_out.p2 ~ vcc.lv
 
     # --- STM32 power ---
     stm32.VDD ~ power_3v3.hv
@@ -62,23 +63,58 @@ module App:
     stm32.VSSA ~ vcc.lv
 
     # STM32 decoupling 100nF
-    cap_stm32.pin 1 ~ power_3v3.hv
-    cap_stm32.pin 2 ~ vcc.lv
+    cap_stm32.p1 ~ power_3v3.hv
+    cap_stm32.p2 ~ vcc.lv
 
     # STM32 NRST pull-up 10k to 3.3V
-    r_nrst.pin 1 ~ power_3v3.hv
-    r_nrst.pin 2 ~ stm32.PG10_NRST
+    r_nrst.p1 ~ power_3v3.hv
+    r_nrst.p2 ~ stm32.PG10_NRST
 
     # --- USB-C CC pull-downs 5.1k (device mode) ---
     r_cc1 = new UNI_ROYAL_0603WAF5101T5E_package
     r_cc2 = new UNI_ROYAL_0603WAF5101T5E_package
 
-    r_cc1.pin 1 ~ usb_c.CC1
-    r_cc1.pin 2 ~ vcc.lv
+    r_cc1.p1 ~ usb_c.CC1
+    r_cc1.p2 ~ vcc.lv
 
-    r_cc2.pin 1 ~ usb_c.CC2
-    r_cc2.pin 2 ~ vcc.lv
+    r_cc2.p1 ~ usb_c.CC2
+    r_cc2.p2 ~ vcc.lv
 
     # --- ESP32-S3 power ---
     esp32.P3V3 ~ power_3v3.hv
     esp32.GND ~ vcc.lv
+
+    # --- ESP32-S3 strapping pins ---
+    # EN: pull-up 10k + cap for proper reset timing
+    r_esp_en = new UNI_ROYAL_0603WAF1002T5E_package
+    cap_esp_en = new YAGEO_CC0603KRX7R9BB104_package
+    r_esp_en.p1 ~ power_3v3.hv
+    r_esp_en.p2 ~ esp32.EN
+    cap_esp_en.p1 ~ esp32.EN
+    cap_esp_en.p2 ~ vcc.lv
+
+    # GPIO0: pull-up 10k for normal boot (low = download mode)
+    r_esp_gpio0 = new UNI_ROYAL_0603WAF1002T5E_package
+    r_esp_gpio0.p1 ~ power_3v3.hv
+    r_esp_gpio0.p2 ~ esp32.IO0
+
+    # --- ESP32-S3 buttons ---
+    # BOOT button: GPIO0 to GND
+    btn_boot = new XKB_Connectivity_TS_1187A_B_A_B_package
+    btn_boot.A ~ esp32.IO0
+    btn_boot.B ~ esp32.IO0
+    btn_boot.C ~ vcc.lv
+    btn_boot.D ~ vcc.lv
+
+    # RESET button: EN to GND
+    btn_reset = new XKB_Connectivity_TS_1187A_B_A_B_package
+    btn_reset.A ~ esp32.EN
+    btn_reset.B ~ esp32.EN
+    btn_reset.C ~ vcc.lv
+    btn_reset.D ~ vcc.lv
+
+    # --- USB data: differential pair to ESP32-S3 (IO19=D-, IO20=D+) ---
+    usb_c.DN1 ~ esp32.IO19
+    usb_c.DN2 ~ esp32.IO19
+    usb_c.DP1 ~ esp32.IO20
+    usb_c.DP2 ~ esp32.IO20

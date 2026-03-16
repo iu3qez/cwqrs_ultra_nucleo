@@ -1,11 +1,13 @@
 #pragma experiment("TRAITS")
 import has_designator_prefix
+import has_part_picked
 import is_atomic_part
 import ElectricPower
 import Electrical
 
 component NucleoG431KB_package:
-    trait is_atomic_part<manufacturer="STMicroelectronics", partnumber="NUCLEO-G431KB", footprint="Arduino_Nano.kicad_mod">
+    trait is_atomic_part<manufacturer="STMicroelectronics", partnumber="NUCLEO-G431KB", footprint="Arduino_Nano.kicad_mod", symbol="NucleoG431KB.kicad_sym">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="NUCLEO-G431KB", manufacturer="STMicroelectronics", partno="NUCLEO-G431KB">
     trait has_designator_prefix<prefix="U">
 
     # CN4 - Left header (pad 1-15)
