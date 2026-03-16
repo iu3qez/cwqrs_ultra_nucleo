@@ -1,0 +1,50 @@
+#pragma experiment("TRAITS")
+import has_datasheet
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+import is_auto_generated
+
+component STMicroelectronics_STM32G431KBT6_package:
+    # This trait marks this file as auto-generated
+    # If you want to manually change it, remove the trait
+    trait is_auto_generated<system="ato_part", source="easyeda:C529357", date="2026-03-15T23:57:53.939035+00:00", checksum="65799a473b996226aababfaf7821a675f59c89c871251eaa40685aa748afff2a">
+
+    trait is_atomic_part<manufacturer="STMicroelectronics", partnumber="STM32G431KBT6", footprint="LQFP-32_L7.0-W7.0-P0.80-LS9.0-BL.kicad_mod", symbol="STM32G431KBT6.kicad_sym", model="LQFP-32_L7.0-W7.0-H1.4-LS9.0-P0.80.step">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C529357", manufacturer="STMicroelectronics", partno="STM32G431KBT6">
+    trait has_designator_prefix<prefix="U">
+    trait has_datasheet<datasheet="https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_STMicroelectronics-STM32G431KBT6_C529357.pdf">
+
+    # pins
+    signal PA0 ~ pin 5
+    signal PA1 ~ pin 6
+    signal PA2 ~ pin 7
+    signal PA3 ~ pin 8
+    signal PA4 ~ pin 9
+    signal PA5 ~ pin 10
+    signal PA6 ~ pin 11
+    signal PA7 ~ pin 12
+    signal PA8 ~ pin 18
+    signal PA9 ~ pin 19
+    signal PA10 ~ pin 20
+    signal PA11 ~ pin 21
+    signal PA12 ~ pin 22
+    signal PA13 ~ pin 23
+    signal PA14 ~ pin 24
+    signal PA15 ~ pin 25
+    signal PB3 ~ pin 26
+    signal PB4 ~ pin 27
+    signal PB5 ~ pin 28
+    signal PB6 ~ pin 29
+    signal PB7 ~ pin 30
+    signal PB8_BOOT0 ~ pin 31
+    signal PBO ~ pin 13
+    signal PF0_OSC_IN ~ pin 2
+    signal PF1_OSC_OUT ~ pin 3
+    signal PG10_NRST ~ pin 4
+    signal VDD ~ pin 17
+    VDD ~ pin 1
+    signal VDDA ~ pin 15
+    signal VSS ~ pin 32
+    VSS ~ pin 16
+    signal VSSA ~ pin 14

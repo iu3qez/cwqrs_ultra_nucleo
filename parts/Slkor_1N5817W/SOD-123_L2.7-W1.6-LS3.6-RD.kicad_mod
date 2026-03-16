@@ -1,0 +1,126 @@
+(footprint "Slkor_1N5817W:SOD-123_L2.7-W1.6-LS3.6-RD"
+	(version 20241229)
+	(generator "faebryk_convert")
+	(generator_version "v5")
+	(layer "F.Cu")
+	(tedit "5DC5F6A4")
+	(uuid "3ca62baf-5293-43b3-9e6e-14bca5650090")
+	(property "Reference" "REF**"
+		(at 0 -4)
+		(layer "F.SilkS")
+		(uuid "427792a2-6d98-4d0b-9f8a-b6a604cad813")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "SOD-123_L2.7-W1.6-LS3.6-RD"
+		(at 0 4)
+		(layer "F.Fab")
+		(uuid "0b4ba2b7-f394-4f85-93f3-1ca19c8b6f0b")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_circle
+		(center -1.8 0.8)
+		(end -1.77 0.8)
+		(stroke
+			(width 0.06)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(locked no)
+		(uuid "655cce77-51f9-43c9-80ce-ea46ba7cb4ca")
+	)
+	(fp_line
+		(start -1.41 -0.87)
+		(end 1.41 -0.87)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(layers "F.SilkS")
+		(locked no)
+		(uuid "610bb6d5-64fa-4b70-a0d9-ba532778b1a6")
+	)
+	(fp_line
+		(start 1.41 -0.87)
+		(end 1.41 -0.7)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(layers "F.SilkS")
+		(locked no)
+		(uuid "590ca6ea-71e4-4016-bccc-1a938b187b28")
+	)
+	(fp_line
+		(start -1.41 0.87)
+		(end 1.41 0.87)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(layers "F.SilkS")
+		(locked no)
+		(uuid "e945ac2d-6040-46a9-8b3e-4bcb25e20930")
+	)
+	(fp_line
+		(start 1.41 0.87)
+		(end 1.41 0.7)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(layers "F.SilkS")
+		(locked no)
+		(uuid "1dee9a07-f066-469b-aadf-e8fd8797c7f2")
+	)
+	(fp_line
+		(start -1.05 -0.87)
+		(end -1.05 0.87)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(layers "F.SilkS")
+		(locked no)
+		(uuid "5ec09bbc-79ec-457e-a87a-4c34c1793537")
+	)
+	(pad "2" smd rect
+		(at 1.69 0 0)
+		(size 0.95 1.15)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "4ef9caeb-efb4-4fdd-a759-d07865ab1735")
+	)
+	(pad "1" smd rect
+		(at -1.69 0 0)
+		(size 0.95 1.15)
+		(layers "F.Cu" "F.Paste" "F.Mask")
+		(uuid "24ff0f4b-dd30-4ec0-b525-88d89f71d2b8")
+	)
+	(model "${KIPRJMOD}/../../parts/Slkor_1N5817W/SOD-123_L2.7-W1.6-LS3.STEP"
+		(offset
+			(xyz 0 0 -0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+	(embedded_fonts no)
+)

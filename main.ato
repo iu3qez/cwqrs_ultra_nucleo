@@ -1,4 +1,84 @@
-"""Brand new atopile project!"""
+"""CWQRS Ultra Nucleo - ESP32-S3 substitute for Nucleo-32 board."""
+
+from "parts/NucleoG431KB/NucleoG431KB.ato" import NucleoG431KB
+from "parts/Korean_Hroparts_Elec_TYPE_C_31_M_12/Korean_Hroparts_Elec_TYPE_C_31_M_12.ato" import Korean_Hroparts_Elec_TYPE_C_31_M_12_package
+from "parts/Slkor_1N5817W/Slkor_1N5817W.ato" import Slkor_1N5817W_package
+from "parts/Espressif_Systems_ESP32_S3_WROOM_1_N16R2/Espressif_Systems_ESP32_S3_WROOM_1_N16R2.ato" import Espressif_Systems_ESP32_S3_WROOM_1_N16R2_package
+from "parts/STMicroelectronics_STM32G431KBT6/STMicroelectronics_STM32G431KBT6.ato" import STMicroelectronics_STM32G431KBT6_package
+from "parts/SGMICRO_SGM2212_3_3XKC3G_TR/SGMICRO_SGM2212_3_3XKC3G_TR.ato" import SGMICRO_SGM2212_3_3XKC3G_TR_package
+from "parts/FH_0805F225M500NT/FH_0805F225M500NT.ato" import FH_0805F225M500NT_package
+from "parts/YAGEO_CC0603KRX7R9BB104/YAGEO_CC0603KRX7R9BB104.ato" import YAGEO_CC0603KRX7R9BB104_package
+from "parts/UNI_ROYAL_0603WAF1002T5E/UNI_ROYAL_0603WAF1002T5E.ato" import UNI_ROYAL_0603WAF1002T5E_package
+from "parts/UNI_ROYAL_0603WAF5101T5E/UNI_ROYAL_0603WAF5101T5E.ato" import UNI_ROYAL_0603WAF5101T5E_package
+import ElectricPower
 
 module App:
-    pass
+    nucleo = new NucleoG431KB
+    usb_c = new Korean_Hroparts_Elec_TYPE_C_31_M_12_package
+    diode1 = new Slkor_1N5817W_package
+    diode2 = new Slkor_1N5817W_package
+    esp32 = new Espressif_Systems_ESP32_S3_WROOM_1_N16R2_package
+    stm32 = new STMicroelectronics_STM32G431KBT6_package
+    ldo = new SGMICRO_SGM2212_3_3XKC3G_TR_package
+    cap_ldo_in = new FH_0805F225M500NT_package
+    cap_ldo_out = new FH_0805F225M500NT_package
+    cap_stm32 = new YAGEO_CC0603KRX7R9BB104_package
+    r_nrst = new UNI_ROYAL_0603WAF1002T5E_package
+
+    # --- Power OR-ing: VBUS and +5V through diodes to common VCC ---
+    vcc = new ElectricPower
+    power_3v3 = new ElectricPower
+
+    # Diode1: USB VBUS -> VCC
+    diode1.pin 2 ~ usb_c.VBUS
+    diode1.pin 1 ~ vcc.hv
+
+    # Diode2: Nucleo +5V -> VCC
+    diode2.pin 2 ~ nucleo.power_5v.hv
+    diode2.pin 1 ~ vcc.hv
+
+    # Common ground
+    usb_c.GND ~ vcc.lv
+    vcc.lv ~ nucleo.power_5v.lv
+
+    # --- LDO 3.3V: VCC -> 3.3V ---
+    ldo.VIN ~ vcc.hv
+    ldo.VOUT ~ power_3v3.hv
+    ldo.GND ~ vcc.lv
+    power_3v3.lv ~ vcc.lv
+
+    # LDO input cap 2.2uF
+    cap_ldo_in.pin 1 ~ vcc.hv
+    cap_ldo_in.pin 2 ~ vcc.lv
+
+    # LDO output cap 2.2uF
+    cap_ldo_out.pin 1 ~ power_3v3.hv
+    cap_ldo_out.pin 2 ~ vcc.lv
+
+    # --- STM32 power ---
+    stm32.VDD ~ power_3v3.hv
+    stm32.VDDA ~ power_3v3.hv
+    stm32.VSS ~ vcc.lv
+    stm32.VSSA ~ vcc.lv
+
+    # STM32 decoupling 100nF
+    cap_stm32.pin 1 ~ power_3v3.hv
+    cap_stm32.pin 2 ~ vcc.lv
+
+    # STM32 NRST pull-up 10k to 3.3V
+    r_nrst.pin 1 ~ power_3v3.hv
+    r_nrst.pin 2 ~ stm32.PG10_NRST
+
+    # --- USB-C CC pull-downs 5.1k (device mode) ---
+    r_cc1 = new UNI_ROYAL_0603WAF5101T5E_package
+    r_cc2 = new UNI_ROYAL_0603WAF5101T5E_package
+
+    r_cc1.pin 1 ~ usb_c.CC1
+    r_cc1.pin 2 ~ vcc.lv
+
+    r_cc2.pin 1 ~ usb_c.CC2
+    r_cc2.pin 2 ~ vcc.lv
+
+    # --- ESP32-S3 power ---
+    esp32.P3V3 ~ power_3v3.hv
+    esp32.GND ~ vcc.lv

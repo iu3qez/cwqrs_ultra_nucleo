@@ -1,0 +1,22 @@
+#pragma experiment("TRAITS")
+import has_datasheet
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+import is_auto_generated
+
+component FH_0805F225M500NT_package:
+    """2.2uF (225) ±20% 50V"""
+
+    # This trait marks this file as auto-generated
+    # If you want to manually change it, remove the trait
+    trait is_auto_generated<system="ato_part", source="easyeda:C49217", date="2026-03-16T00:08:15.898586+00:00", checksum="712b881e5c4d855f6674997df26c323918319195b2e96bbb88b8ed5646956dd9">
+
+    trait is_atomic_part<manufacturer="FH", partnumber="0805F225M500NT", footprint="C0805.kicad_mod", symbol="0805F225M500NT.kicad_sym", model="C0805_L2.0-W1.3-H1.3.step">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C49217", manufacturer="FH", partno="0805F225M500NT">
+    trait has_designator_prefix<prefix="C">
+    trait has_datasheet<datasheet="https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_FH--Guangdong-Fenghua-Advanced-Tech-0805F225M500NT_C49217.pdf">
+
+    # pins
+    pin 1
+    pin 2
