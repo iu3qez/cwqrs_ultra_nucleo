@@ -77,4 +77,18 @@
 		(options "")
 		(descr "atopile: part lib: XKB_Connectivity_TS_1187A_B_A_B")
 	)
+	(lib
+		(name "Hubei_KENTO_Elec_KT_0603R")
+		(type "KiCad")
+		(uri "${KIPRJMOD}/../../parts/Hubei_KENTO_Elec_KT_0603R")
+		(options "")
+		(descr "atopile: part lib: Hubei_KENTO_Elec_KT_0603R")
+	)
+	(lib
+		(name "UNI_ROYAL_0603WAF1001T5E")
+		(type "KiCad")
+		(uri "${KIPRJMOD}/../../parts/UNI_ROYAL_0603WAF1001T5E")
+		(options "")
+		(descr "atopile: part lib: UNI_ROYAL_0603WAF1001T5E")
+	)
 )

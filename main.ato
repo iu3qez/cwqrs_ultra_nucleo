@@ -11,6 +11,8 @@ from "parts/YAGEO_CC0603KRX7R9BB104/YAGEO_CC0603KRX7R9BB104.ato" import YAGEO_CC
 from "parts/UNI_ROYAL_0603WAF1002T5E/UNI_ROYAL_0603WAF1002T5E.ato" import UNI_ROYAL_0603WAF1002T5E_package
 from "parts/UNI_ROYAL_0603WAF5101T5E/UNI_ROYAL_0603WAF5101T5E.ato" import UNI_ROYAL_0603WAF5101T5E_package
 from "parts/XKB_Connectivity_TS_1187A_B_A_B/XKB_Connectivity_TS_1187A_B_A_B.ato" import XKB_Connectivity_TS_1187A_B_A_B_package
+from "parts/Hubei_KENTO_Elec_KT_0603R/Hubei_KENTO_Elec_KT_0603R.ato" import Hubei_KENTO_Elec_KT_0603R_package
+from "parts/UNI_ROYAL_0603WAF1001T5E/UNI_ROYAL_0603WAF1001T5E.ato" import UNI_ROYAL_0603WAF1001T5E_package
 import ElectricPower
 
 module App:
@@ -118,3 +120,25 @@ module App:
     usb_c.DN2 ~ esp32.IO19
     usb_c.DP1 ~ esp32.IO20
     usb_c.DP2 ~ esp32.IO20
+
+    # --- LEDs ---
+    # LED1: power indicator (3.3V)
+    led_pwr = new Hubei_KENTO_Elec_KT_0603R_package
+    r_led_pwr = new UNI_ROYAL_0603WAF1001T5E_package
+    r_led_pwr.p1 ~ power_3v3.hv
+    r_led_pwr.p2 ~ led_pwr.A
+    led_pwr.K ~ vcc.lv
+
+    # LED2: BOOT0 indicator (STM32 PB8/BOOT0)
+    led_boot = new Hubei_KENTO_Elec_KT_0603R_package
+    r_led_boot = new UNI_ROYAL_0603WAF1001T5E_package
+    r_led_boot.p1 ~ stm32.PB8_BOOT0
+    r_led_boot.p2 ~ led_boot.A
+    led_boot.K ~ vcc.lv
+
+    # LED3: user LED on ESP32 IO2
+    led_user = new Hubei_KENTO_Elec_KT_0603R_package
+    r_led_user = new UNI_ROYAL_0603WAF1001T5E_package
+    r_led_user.p1 ~ esp32.IO2
+    r_led_user.p2 ~ led_user.A
+    led_user.K ~ vcc.lv
