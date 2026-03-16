@@ -1,0 +1,20 @@
+#pragma experiment("TRAITS")
+import has_datasheet
+import has_designator_prefix
+import has_part_picked
+import is_atomic_part
+import is_auto_generated
+
+component XUNPU_TS_1088R_02026_package:
+    # This trait marks this file as auto-generated
+    # If you want to manually change it, remove the trait
+    trait is_auto_generated<system="ato_part", source="easyeda:C455280", date="2026-03-16T00:31:25.866326+00:00", checksum="6c32006db91c27c88888c1043b832bb7e616caa04c8abffaf8ddeb3a58d39e6a">
+
+    trait is_atomic_part<manufacturer="XUNPU", partnumber="TS-1088R-02026", footprint="SW-SMD_L3.9-W3.0-P4.45.kicad_mod", symbol="TS-1088R-02026.kicad_sym", model="SW-SMD_L3.9-W2.9-H2.0-LS4.8.step">
+    trait has_part_picked::by_supplier<supplier_id="lcsc", supplier_partno="C455280", manufacturer="XUNPU", partno="TS-1088R-02026">
+    trait has_designator_prefix<prefix="SW">
+    trait has_datasheet<datasheet="https://www.lcsc.com/datasheet/lcsc_datasheet_2304140030_XUNPU-TS-1088R-02026_C455280.pdf">
+
+    # pins
+    signal p1 ~ pin 1
+    signal p2 ~ pin 2

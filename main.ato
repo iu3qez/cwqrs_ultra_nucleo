@@ -10,7 +10,7 @@ from "parts/FH_0805F225M500NT/FH_0805F225M500NT.ato" import FH_0805F225M500NT_pa
 from "parts/YAGEO_CC0603KRX7R9BB104/YAGEO_CC0603KRX7R9BB104.ato" import YAGEO_CC0603KRX7R9BB104_package
 from "parts/UNI_ROYAL_0603WAF1002T5E/UNI_ROYAL_0603WAF1002T5E.ato" import UNI_ROYAL_0603WAF1002T5E_package
 from "parts/UNI_ROYAL_0603WAF5101T5E/UNI_ROYAL_0603WAF5101T5E.ato" import UNI_ROYAL_0603WAF5101T5E_package
-from "parts/XKB_Connectivity_TS_1187A_B_A_B/XKB_Connectivity_TS_1187A_B_A_B.ato" import XKB_Connectivity_TS_1187A_B_A_B_package
+from "parts/XUNPU_TS_1088R_02026/XUNPU_TS_1088R_02026.ato" import XUNPU_TS_1088R_02026_package
 from "parts/Hubei_KENTO_Elec_KT_0603R/Hubei_KENTO_Elec_KT_0603R.ato" import Hubei_KENTO_Elec_KT_0603R_package
 from "parts/UNI_ROYAL_0603WAF1001T5E/UNI_ROYAL_0603WAF1001T5E.ato" import UNI_ROYAL_0603WAF1001T5E_package
 import ElectricPower
@@ -100,20 +100,16 @@ module App:
     r_esp_gpio0.p1 ~ power_3v3.hv
     r_esp_gpio0.p2 ~ esp32.IO0
 
-    # --- ESP32-S3 buttons ---
+    # --- ESP32-S3 buttons (XUNPU TS-1088R, 3.9x3mm) ---
     # BOOT button: GPIO0 to GND
-    btn_boot = new XKB_Connectivity_TS_1187A_B_A_B_package
-    btn_boot.A ~ esp32.IO0
-    btn_boot.B ~ esp32.IO0
-    btn_boot.C ~ vcc.lv
-    btn_boot.D ~ vcc.lv
+    btn_boot = new XUNPU_TS_1088R_02026_package
+    btn_boot.p1 ~ esp32.IO0
+    btn_boot.p2 ~ vcc.lv
 
     # RESET button: EN to GND
-    btn_reset = new XKB_Connectivity_TS_1187A_B_A_B_package
-    btn_reset.A ~ esp32.EN
-    btn_reset.B ~ esp32.EN
-    btn_reset.C ~ vcc.lv
-    btn_reset.D ~ vcc.lv
+    btn_reset = new XUNPU_TS_1088R_02026_package
+    btn_reset.p1 ~ esp32.EN
+    btn_reset.p2 ~ vcc.lv
 
     # --- USB data: differential pair to ESP32-S3 (IO19=D-, IO20=D+) ---
     usb_c.DN1 ~ esp32.IO19
