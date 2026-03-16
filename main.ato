@@ -64,9 +64,12 @@ module App:
     stm32.VSS ~ vcc.lv
     stm32.VSSA ~ vcc.lv
 
-    # STM32 decoupling 100nF
+    # STM32 decoupling 100nF (VDD + VDDA)
     cap_stm32.p1 ~ power_3v3.hv
     cap_stm32.p2 ~ vcc.lv
+    cap_stm32_vdda = new YAGEO_CC0603KRX7R9BB104_package
+    cap_stm32_vdda.p1 ~ power_3v3.hv
+    cap_stm32_vdda.p2 ~ vcc.lv
 
     # STM32 NRST pull-up 10k to 3.3V
     r_nrst.p1 ~ power_3v3.hv
@@ -85,6 +88,14 @@ module App:
     # --- ESP32-S3 power ---
     esp32.P3V3 ~ power_3v3.hv
     esp32.GND ~ vcc.lv
+
+    # ESP32 decoupling 100nF (x2)
+    cap_esp1 = new YAGEO_CC0603KRX7R9BB104_package
+    cap_esp2 = new YAGEO_CC0603KRX7R9BB104_package
+    cap_esp1.p1 ~ power_3v3.hv
+    cap_esp1.p2 ~ vcc.lv
+    cap_esp2.p1 ~ power_3v3.hv
+    cap_esp2.p2 ~ vcc.lv
 
     # --- ESP32-S3 strapping pins ---
     # EN: pull-up 10k + cap for proper reset timing
