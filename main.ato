@@ -89,13 +89,6 @@ module App:
     esp32.P3V3 ~ power_3v3.hv
     esp32.GND ~ vcc.lv
 
-    # ESP32 decoupling 100nF (x2)
-    cap_esp1 = new YAGEO_CC0603KRX7R9BB104_package
-    cap_esp2 = new YAGEO_CC0603KRX7R9BB104_package
-    cap_esp1.p1 ~ power_3v3.hv
-    cap_esp1.p2 ~ vcc.lv
-    cap_esp2.p1 ~ power_3v3.hv
-    cap_esp2.p2 ~ vcc.lv
 
     # --- ESP32-S3 strapping pins ---
     # EN: pull-up 10k + cap for proper reset timing
