@@ -194,3 +194,4 @@ dmypy.json
 
 # Cython debug symbols
 cython_debug/
+layouts/default/~default.kicad_pro.lck
