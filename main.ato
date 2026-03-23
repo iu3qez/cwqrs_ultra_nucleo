@@ -14,6 +14,7 @@ from "parts/XUNPU_TS_1088R_02026/XUNPU_TS_1088R_02026.ato" import XUNPU_TS_1088R
 from "parts/Hubei_KENTO_Elec_KT_0603R/Hubei_KENTO_Elec_KT_0603R.ato" import Hubei_KENTO_Elec_KT_0603R_package
 from "parts/UNI_ROYAL_0603WAF1001T5E/UNI_ROYAL_0603WAF1001T5E.ato" import UNI_ROYAL_0603WAF1001T5E_package
 import ElectricPower
+import DifferentialPair
 
 module App:
     nucleo = new NucleoG431KB
@@ -116,10 +117,15 @@ module App:
     btn_reset.p2 ~ vcc.lv
 
     # --- USB data: differential pair to ESP32-S3 (IO19=D-, IO20=D+) ---
-    usb_c.DN1 ~ esp32.IO19
-    usb_c.DN2 ~ esp32.IO19
-    usb_c.DP1 ~ esp32.IO20
-    usb_c.DP2 ~ esp32.IO20
+    usb_data = new DifferentialPair
+    usb_data.p.line ~ usb_c.DP1
+    usb_data.p.line ~ usb_c.DP2
+    usb_data.p.line ~ esp32.IO20
+    usb_data.n.line ~ usb_c.DN1
+    usb_data.n.line ~ usb_c.DN2
+    usb_data.n.line ~ esp32.IO19
+    usb_data.p.reference ~ vcc
+    usb_data.n.reference ~ vcc
 
     # --- LEDs ---
     # LED1: power indicator (3.3V)
