@@ -1,0 +1,73 @@
+"""STMicroelectronics NUCLEO-G431KB — Nucleo-32 board on an Arduino Nano footprint.
+
+Used here as a pluggable module: only +5V and GND are consumed by the carrier,
+but the full Arduino Nano pinout is exposed for completeness.
+"""
+
+P5V = io(Power(voltage="5V"))
+P3V3 = io(Power(voltage="3.3V"), optional=True)
+VIN = io(Power, optional=True)
+GND = io(Ground)
+RESET = io(Net, optional=True)
+AREF = io(Net, optional=True)
+
+D0_RX = io(Net, optional=True)
+D1_TX = io(Net, optional=True)
+D2 = io(Net, optional=True)
+D3 = io(Net, optional=True)
+D4 = io(Net, optional=True)
+D5 = io(Net, optional=True)
+D6 = io(Net, optional=True)
+D7 = io(Net, optional=True)
+D8 = io(Net, optional=True)
+D9 = io(Net, optional=True)
+D10 = io(Net, optional=True)
+D11 = io(Net, optional=True)
+D12 = io(Net, optional=True)
+D13 = io(Net, optional=True)
+A0 = io(Net, optional=True)
+A1 = io(Net, optional=True)
+A2 = io(Net, optional=True)
+A3 = io(Net, optional=True)
+A4 = io(Net, optional=True)
+A5 = io(Net, optional=True)
+A6 = io(Net, optional=True)
+A7 = io(Net, optional=True)
+
+Component(
+    name="NucleoG431KB",
+    symbol=Symbol(library="./NucleoG431KB.kicad_sym"),
+    footprint="./Arduino_Nano.kicad_mod",
+    prefix="U",
+    part=Part(mpn="NUCLEO-G431KB", manufacturer="STMicroelectronics"),
+    pins={
+        "+5V": P5V,
+        "3V3": P3V3,
+        "VIN": VIN,
+        "GND": GND,
+        "~{RESET}": RESET,
+        "AREF": AREF,
+        "D0/RX": D0_RX,
+        "D1/TX": D1_TX,
+        "D2": D2,
+        "D3": D3,
+        "D4": D4,
+        "D5": D5,
+        "D6": D6,
+        "D7": D7,
+        "D8": D8,
+        "D9": D9,
+        "D10": D10,
+        "D11": D11,
+        "D12": D12,
+        "D13": D13,
+        "A0": A0,
+        "A1": A1,
+        "A2": A2,
+        "A3": A3,
+        "A4": A4,
+        "A5": A5,
+        "A6": A6,
+        "A7": A7,
+    },
+)

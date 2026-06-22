@@ -1,0 +1,14 @@
+"""XUNPU TS-1088R-02026 SMD tactile button, 3.9x3.0mm."""
+
+P1 = io(Net)
+P2 = io(Net)
+
+Component(
+    name="TS1088R",
+    symbol=Symbol(library="./TS-1088R-02026.kicad_sym"),
+    footprint="./SW-SMD_L3.9-W3.0-P4.45.kicad_mod",
+    prefix="SW",
+    part=Part(mpn="TS-1088R-02026", manufacturer="XUNPU"),
+    properties={"LCSC": "C455280"},
+    pins={"1": P1, "2": P2},
+)

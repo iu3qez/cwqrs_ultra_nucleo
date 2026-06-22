@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//tmp/**)",
+      "Bash(sort -t/ -k7)",
+      "WebSearch",
+      "mcp__context7__query-docs",
+      "Read(//home/sf/.local/share/uv/tools/atopile/**)"
+    ]
+  }
+}
