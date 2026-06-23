@@ -1,0 +1,74 @@
+"""STMicroelectronics STM32G431KBT6 — Cortex-M4 MCU, 170MHz, 128KB flash, LQFP-32."""
+
+VDD = io(Power(voltage="3.3V"))
+VDDA = io(Power(voltage="3.3V"))
+VSS = io(Ground)
+VSSA = io(Ground)
+
+PA0 = io(Net, optional=True)
+PA1 = io(Net, optional=True)
+PA2 = io(Net, optional=True)
+PA3 = io(Net, optional=True)
+PA4 = io(Net, optional=True)
+PA5 = io(Net, optional=True)
+PA6 = io(Net, optional=True)
+PA7 = io(Net, optional=True)
+PA8 = io(Net, optional=True)
+PA9 = io(Net, optional=True)
+PA10 = io(Net, optional=True)
+PA11 = io(Net, optional=True)
+PA12 = io(Net, optional=True)
+PA13 = io(Net, optional=True)
+PA14 = io(Net, optional=True)
+PA15 = io(Net, optional=True)
+PB3 = io(Net, optional=True)
+PB4 = io(Net, optional=True)
+PB5 = io(Net, optional=True)
+PB6 = io(Net, optional=True)
+PB7 = io(Net, optional=True)
+PB8_BOOT0 = io(Net, optional=True)
+PB0 = io(Net, optional=True)
+PF0_OSC_IN = io(Net, optional=True)
+PF1_OSC_OUT = io(Net, optional=True)
+PG10_NRST = io(Net, optional=True)
+
+Component(
+    name="STM32G431KBT6",
+    symbol=Symbol(library="./STM32G431KBT6.kicad_sym"),
+    footprint="./LQFP-32_L7.0-W7.0-P0.80-LS9.0-BL.kicad_mod",
+    prefix="U",
+    part=Part(mpn="STM32G431KBT6", manufacturer="STMicroelectronics"),
+    properties={"LCSC": "C529357"},
+    pins={
+        "VDD": VDD,
+        "VDDA": VDDA,
+        "VSS": VSS,
+        "VSSA": VSSA,
+        "PA0": PA0,
+        "PA1": PA1,
+        "PA2": PA2,
+        "PA3": PA3,
+        "PA4": PA4,
+        "PA5": PA5,
+        "PA6": PA6,
+        "PA7": PA7,
+        "PA8": PA8,
+        "PA9": PA9,
+        "PA10": PA10,
+        "PA11": PA11,
+        "PA12": PA12,
+        "PA13": PA13,
+        "PA14": PA14,
+        "PA15": PA15,
+        "PB3": PB3,
+        "PB4": PB4,
+        "PB5": PB5,
+        "PB6": PB6,
+        "PB7": PB7,
+        "PB8-BOOT0": PB8_BOOT0,
+        "PBO": PB0,
+        "PF0-OSC_IN": PF0_OSC_IN,
+        "PF1-OSC_OUT": PF1_OSC_OUT,
+        "PG10-NRST": PG10_NRST,
+    },
+)

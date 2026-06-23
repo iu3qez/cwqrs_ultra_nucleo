@@ -1,0 +1,19 @@
+"""SGMICRO SGM2212-3.3XKC3G/TR — 300mA fixed 3.3V LDO, SOT-223."""
+
+VIN = io(Power)
+VOUT = io(Power(voltage="3.3V"))
+GND = io(Ground)
+
+Component(
+    name="SGM2212",
+    symbol=Symbol(library="./SGM2212-3.3XKC3G_TR_C3294699.kicad_sym"),
+    footprint="./SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR.kicad_mod",
+    prefix="U",
+    part=Part(mpn="SGM2212-3.3XKC3G/TR", manufacturer="SGMICRO"),
+    properties={"LCSC": "C3294699"},
+    pins={
+        "VIN": VIN,
+        "VOUT": VOUT,
+        "GND": GND,
+    },
+)

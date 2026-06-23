@@ -1,0 +1,106 @@
+"""CWQRS Ultra Nucleo — ESP32-S3 substitute for a Nucleo-32 board.
+
+Power OR-ing of USB-C VBUS and the Nucleo +5V through Schottky diodes into a
+common VCC, regulated to 3.3V for the STM32G431 and the ESP32-S3. USB-C data
+goes natively to the ESP32-S3 (IO20 = D+, IO19 = D-).
+"""
+
+load("@stdlib/interfaces.zen", "Usb2")
+
+Resistor = Module("@stdlib/generics/Resistor.zen")
+Capacitor = Module("@stdlib/generics/Capacitor.zen")
+Led = Module("@stdlib/generics/Led.zen")
+
+Nucleo = Module("./components/NucleoG431KB/NucleoG431KB.zen")
+UsbC = Module("./components/TYPEC31M12/TYPEC31M12.zen")
+Schottky = Module("./components/SS1N5817W/SS1N5817W.zen")
+Stm32 = Module("./components/STM32G431KBT6/STM32G431KBT6.zen")
+Esp32 = Module("./components/ESP32S3WROOM1N16R2/ESP32S3WROOM1N16R2.zen")
+Ldo = Module("./components/SGM2212/SGM2212.zen")
+Button = Module("./components/TS1088R/TS1088R.zen")
+
+Board(
+    name="cwqrs_ultra_nucleo",
+    layout_path="layout",
+    layers=4,
+)
+
+GND = Ground("GND")
+VCC = Power("VCC")  # OR-ed 5V rail (USB VBUS or Nucleo +5V through diodes)
+VBUS = Power("VBUS")  # USB-C bus voltage, diode input
+NUCLEO_5V = Power("NUCLEO_5V", voltage="5V")  # Nucleo +5V, diode input
+VDD_3V3 = Power("3V3", voltage="3.3V")
+
+USB = Usb2("USB")
+CC1 = Net("CC1")
+CC2 = Net("CC2")
+EN = Net("EN")  # ESP32 enable
+ESP_IO0 = Net("ESP_IO0")  # ESP32 boot strap
+ESP_IO2 = Net("ESP_IO2")  # ESP32 user LED
+NRST = Net("NRST")  # STM32 reset
+BOOT0 = Net("BOOT0")  # STM32 PB8/BOOT0
+LED_PWR_A = Net("LED_PWR_A")
+LED_BOOT_A = Net("LED_BOOT_A")
+LED_USER_A = Net("LED_USER_A")
+
+# Power OR-ing: VBUS and Nucleo +5V through Schottky diodes into VCC
+Nucleo(name="U_NUCLEO", P5V=NUCLEO_5V, GND=GND)
+UsbC(name="J_USB", VBUS=VBUS, GND=GND, USB=USB, CC1=CC1, CC2=CC2, SHIELD=GND)
+Schottky(name="D1", A=VBUS, K=VCC)  # USB VBUS -> VCC
+Schottky(name="D2", A=NUCLEO_5V, K=VCC)  # Nucleo +5V -> VCC
+
+# USB-C CC pull-downs 5.1k (device mode)
+Resistor(name="R_CC1", value="5.1kohm", package="0603", P1=CC1, P2=GND)
+Resistor(name="R_CC2", value="5.1kohm", package="0603", P1=CC2, P2=GND)
+
+# LDO 3.3V: VCC -> 3V3, with 2.2uF input/output caps
+Ldo(name="U_LDO", VIN=VCC, VOUT=VDD_3V3, GND=GND)
+Capacitor(name="C_LDO_IN", value="2.2uF", package="0805", P1=VCC, P2=GND)
+Capacitor(name="C_LDO_OUT", value="2.2uF", package="0805", P1=VDD_3V3, P2=GND)
+
+# STM32G431
+Stm32(
+    name="U_STM32",
+    VDD=VDD_3V3,
+    VDDA=VDD_3V3,
+    VSS=GND,
+    VSSA=GND,
+    PG10_NRST=NRST,
+    PB8_BOOT0=BOOT0,
+)
+Capacitor(name="C_STM32_VDD", value="100nF", package="0603", P1=VDD_3V3, P2=GND)
+Capacitor(name="C_STM32_VDDA", value="100nF", package="0603", P1=VDD_3V3, P2=GND)
+Resistor(name="R_NRST", value="10kohm", package="0603", P1=VDD_3V3, P2=NRST)
+
+# ESP32-S3 (USB data: IO20 = D+, IO19 = D-)
+Esp32(
+    name="U_ESP32",
+    P3V3=VDD_3V3,
+    GND=GND,
+    EN=EN,
+    IO0=ESP_IO0,
+    IO2=ESP_IO2,
+    IO19=USB.D.N,
+    IO20=USB.D.P,
+)
+
+# ESP32 EN: pullup 10k + RC cap + reset button
+Resistor(name="R_ESP_EN", value="10kohm", package="0603", P1=VDD_3V3, P2=EN)
+Capacitor(name="C_ESP_EN", value="100nF", package="0603", P1=EN, P2=GND)
+Button(name="SW_RESET", P1=EN, P2=GND)
+
+# ESP32 GPIO0: pullup 10k for normal boot + boot button (low = download mode)
+Resistor(name="R_ESP_GPIO0", value="10kohm", package="0603", P1=VDD_3V3, P2=ESP_IO0)
+Button(name="SW_BOOT", P1=ESP_IO0, P2=GND)
+
+# LED1: power indicator on 3V3
+Resistor(name="R_LED_PWR", value="1kohm", package="0603", P1=VDD_3V3, P2=LED_PWR_A)
+Led(name="D_PWR", color="red", package="0603", A=LED_PWR_A, K=GND)
+
+# LED2: BOOT0 indicator (STM32 PB8/BOOT0)
+Resistor(name="R_LED_BOOT", value="1kohm", package="0603", P1=BOOT0, P2=LED_BOOT_A)
+Led(name="D_BOOT", color="red", package="0603", A=LED_BOOT_A, K=GND)
+
+# LED3: user LED on ESP32 IO2
+Resistor(name="R_LED_USER", value="1kohm", package="0603", P1=ESP_IO2, P2=LED_USER_A)
+Led(name="D_USER", color="red", package="0603", A=LED_USER_A, K=GND)

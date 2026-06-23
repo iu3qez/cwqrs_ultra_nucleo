@@ -1,0 +1,91 @@
+"""Espressif ESP32-S3-WROOM-1-N16R2 — Xtensa LX7 dual-core, Wi-Fi/BLE, 16MB flash, 2MB PSRAM."""
+
+P3V3 = io(Power(voltage="3.0V to 3.6V"))
+GND = io(Ground)
+EN = io(Net)
+IO0 = io(Net, optional=True)
+IO1 = io(Net, optional=True)
+IO2 = io(Net, optional=True)
+IO3 = io(Net, optional=True)
+IO4 = io(Net, optional=True)
+IO5 = io(Net, optional=True)
+IO6 = io(Net, optional=True)
+IO7 = io(Net, optional=True)
+IO8 = io(Net, optional=True)
+IO9 = io(Net, optional=True)
+IO10 = io(Net, optional=True)
+IO11 = io(Net, optional=True)
+IO12 = io(Net, optional=True)
+IO13 = io(Net, optional=True)
+IO14 = io(Net, optional=True)
+IO15 = io(Net, optional=True)
+IO16 = io(Net, optional=True)
+IO17 = io(Net, optional=True)
+IO18 = io(Net, optional=True)
+IO19 = io(Net, optional=True)
+IO20 = io(Net, optional=True)
+IO21 = io(Net, optional=True)
+IO35 = io(Net, optional=True)
+IO36 = io(Net, optional=True)
+IO37 = io(Net, optional=True)
+IO38 = io(Net, optional=True)
+IO39 = io(Net, optional=True)
+IO40 = io(Net, optional=True)
+IO41 = io(Net, optional=True)
+IO42 = io(Net, optional=True)
+IO45 = io(Net, optional=True)
+IO46 = io(Net, optional=True)
+IO47 = io(Net, optional=True)
+IO48 = io(Net, optional=True)
+RXD0 = io(Net, optional=True)
+TXD0 = io(Net, optional=True)
+
+Component(
+    name="ESP32S3WROOM1N16R2",
+    symbol=Symbol(library="./ESP32-S3-WROOM-1(N16R2).kicad_sym"),
+    footprint="./WIRELM-SMD_ESP32-S3-WROOM-1.kicad_mod",
+    prefix="U",
+    part=Part(mpn="ESP32-S3-WROOM-1-N16R2", manufacturer="Espressif Systems"),
+    properties={"LCSC": "C2913205"},
+    pins={
+        "3V3": P3V3,
+        "GND": GND,
+        "EN": EN,
+        "IO0": IO0,
+        "IO1": IO1,
+        "IO2": IO2,
+        "IO3": IO3,
+        "IO4": IO4,
+        "IO5": IO5,
+        "IO6": IO6,
+        "IO7": IO7,
+        "IO8": IO8,
+        "IO9": IO9,
+        "IO10": IO10,
+        "IO11": IO11,
+        "IO12": IO12,
+        "IO13": IO13,
+        "IO14": IO14,
+        "IO15": IO15,
+        "IO16": IO16,
+        "IO17": IO17,
+        "IO18": IO18,
+        "IO19": IO19,
+        "IO20": IO20,
+        "IO21": IO21,
+        "IO35": IO35,
+        "IO36": IO36,
+        "IO37": IO37,
+        "IO38": IO38,
+        "IO39": IO39,
+        "IO40": IO40,
+        "IO41": IO41,
+        "IO42": IO42,
+        "IO45": IO45,
+        "IO46": IO46,
+        "IO47": IO47,
+        "IO48": IO48,
+        "RXD0": RXD0,
+        "TXD0": TXD0,
+    },
+)
