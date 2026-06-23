@@ -1,18 +1,13 @@
 [workspace]
 name = "cwqrs_ultra_nucleo"
 repository = "github.com/iu3qez/cwqrs_ultra_nucleo"
-pcb-version = "0.3"
+pcb-version = "0.4"
 vendor = ["github.com/diodeinc/registry/**"]
 
 [board]
 name = "cwqrs_ultra_nucleo"
 path = "main.zen"
 description = "CWQRS Ultra Nucleo - ESP32-S3 substitute for Nucleo-32 board"
-
-[dependencies.indirect]
-"gitlab.com/kicad/libraries/kicad-footprints@9" = "9.0.3"
-"gitlab.com/kicad/libraries/kicad-packages3D@9" = "9.0.3"
-"gitlab.com/kicad/libraries/kicad-symbols@9" = "9.0.3"
 
 [access]
 allow = ["*"]

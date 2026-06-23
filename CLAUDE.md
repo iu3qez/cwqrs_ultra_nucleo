@@ -16,9 +16,13 @@ Progetto gemello di riferimento per convenzioni: `../esp32c6/esp32c6`.
 
 ## Toolchain pcb/Zener
 
-- **`pcb-version = "0.3"`** in `pcb.toml`: la toolchain 0.4.1 installata è
-  incompleta (manca la stdlib, `pcb build` fallisce con "could not find stdlib
-  source ... lib/std/pcb.toml"). La 0.3.92 funziona e vendora la stdlib in `.pcb/`.
+- **`pcb-version = "0.4"`**. La 0.4 ship-pa la stdlib come bundle `lib/std/`
+  accanto al binario della toolchain. Se `pcb build` fallisce con "could not
+  find stdlib source ... lib/std/pcb.toml", la toolchain in cache è stata
+  scaricata senza `lib/std`: reinstalla lo shim
+  (`curl -fsSL https://raw.githubusercontent.com/diodeinc/pcb/main/install.sh | bash`)
+  e cancella la toolchain stale (`rm -rf ~/.local/share/pcb/toolchains/0.4.1`)
+  per forzarne il re-download completo.
 - Workflow: `pcb build` (valida) → `pcb layout main.zen` (genera `layout/`) → `pcb open`
 - Dopo modifiche agli import `Module()`/`load()`: `pcb sync` poi `pcb build`
 - Skill di progetto in `.claude/skills/`: usa `zener-language` prima di toccare i
